@@ -1,16 +1,20 @@
+
 import express from "express";
 import cors from "cors";
+
 import healthRouter from "./routes/health.routes.js";
+import asyncPracticeRouter from "./routes/async-practice.routes.js";
+
 import { notFoundHandler } from "./middleware/notFound.middleware.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
-// Global middleware
+// 1. Global middleware
 app.use(cors());
 app.use(express.json());
 
-// Root route
+// 2. Root route
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -18,19 +22,11 @@ app.get("/", (req, res) => {
   });
 });
 
-// API routes
+// 3. API routes
 app.use("/api/v1/health", healthRouter);
+app.use("/api/v1/practice/tasks", asyncPracticeRouter);
 
-// Handle unknown routes
-app.use(notFoundHandler);
-
-// Centralized error handler (must be last)
-app.use(errorHandler);
-
-export default app;
-
-// Temporary REST API practice
-
+// 4. Temporary REST API practice routes
 app.get("/api/v1/practice", (req, res) => {
   res.status(200).json({
     success: true,
@@ -65,3 +61,11 @@ app.patch("/api/v1/practice/:id", (req, res) => {
 app.delete("/api/v1/practice/:id", (req, res) => {
   res.status(204).send();
 });
+
+// 5. Handle unknown routes
+app.use(notFoundHandler);
+
+// 6. Centralized error handler (must be last)
+app.use(errorHandler);
+
+export default app;
