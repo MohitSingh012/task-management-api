@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id        String   @id @default(uuid())\n  name      String\n  email     String   @unique\n  password  String\n  tasks     Task[]\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n}\n\nmodel Task {\n  id          String  @id @default(uuid())\n  title       String\n  description String?\n  completed   Boolean @default(false)\n\n  userId String\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@index([userId])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -32,10 +32,10 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tasks\",\"kind\":\"object\",\"type\":\"Task\",\"relationName\":\"TaskToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null,\"schema\":null},\"Task\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"completed\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TaskToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null,\"schema\":null}},\"enums\":{},\"types\":{}}")
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA"
+  strings: JSON.parse("[\"where\",\"orderBy\",\"cursor\",\"user\",\"tasks\",\"_count\",\"User.findUnique\",\"User.findUniqueOrThrow\",\"User.findFirst\",\"User.findFirstOrThrow\",\"User.findMany\",\"data\",\"User.createOne\",\"User.createMany\",\"User.createManyAndReturn\",\"User.updateOne\",\"User.updateMany\",\"User.updateManyAndReturn\",\"create\",\"update\",\"User.upsertOne\",\"User.deleteOne\",\"User.deleteMany\",\"having\",\"_min\",\"_max\",\"User.groupBy\",\"User.aggregate\",\"Task.findUnique\",\"Task.findUniqueOrThrow\",\"Task.findFirst\",\"Task.findFirstOrThrow\",\"Task.findMany\",\"Task.createOne\",\"Task.createMany\",\"Task.createManyAndReturn\",\"Task.updateOne\",\"Task.updateMany\",\"Task.updateManyAndReturn\",\"Task.upsertOne\",\"Task.deleteOne\",\"Task.deleteMany\",\"Task.groupBy\",\"Task.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"title\",\"description\",\"completed\",\"userId\",\"createdAt\",\"updatedAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"name\",\"email\",\"password\",\"every\",\"some\",\"none\",\"is\",\"isNot\",\"connectOrCreate\",\"upsert\",\"createMany\",\"set\",\"disconnect\",\"delete\",\"connect\",\"updateMany\",\"deleteMany\"]"),
+  graph: "bxIgCgQAAEgAICwAAEUAMC0AAAkAEC4AAEUAMC8BAAAAATRAAEcAITVAAEcAIUEBAEYAIUIBAAAAAUMBAEYAIQEAAAABACALAwAATAAgLAAASQAwLQAAAwAQLgAASQAwLwEARgAhMAEARgAhMQEASgAhMiAASwAhMwEARgAhNEAARwAhNUAARwAhAgMAAGkAIDEAAE0AIAsDAABMACAsAABJADAtAAADABAuAABJADAvAQAAAAEwAQBGACExAQBKACEyIABLACEzAQBGACE0QABHACE1QABHACEDAAAAAwAgAQAABAAwAgAABQAgAQAAAAMAIAEAAAABACAKBAAASAAgLAAARQAwLQAACQAQLgAARQAwLwEARgAhNEAARwAhNUAARwAhQQEARgAhQgEARgAhQwEARgAhAQQAAGgAIAMAAAAJACABAAAKADACAAABACADAAAACQAgAQAACgAwAgAAAQAgAwAAAAkAIAEAAAoAMAIAAAEAIAcEAABnACAvAQAAAAE0QAAAAAE1QAAAAAFBAQAAAAFCAQAAAAFDAQAAAAEBCwAADgAgBi8BAAAAATRAAAAAATVAAAAAAUEBAAAAAUIBAAAAAUMBAAAAAQELAAAQADABCwAAEAAwBwQAAFoAIC8BAFEAITRAAFQAITVAAFQAIUEBAFEAIUIBAFEAIUMBAFEAIQIAAAABACALAAATACAGLwEAUQAhNEAAVAAhNUAAVAAhQQEAUQAhQgEAUQAhQwEAUQAhAgAAAAkAIAsAABUAIAIAAAAJACALAAAVACADAAAAAQAgEgAADgAgEwAAEwAgAQAAAAEAIAEAAAAJACADBQAAVwAgGAAAWQAgGQAAWAAgCSwAAEQAMC0AABwAEC4AAEQAMC8BADYAITRAADkAITVAADkAIUEBADYAIUIBADYAIUMBADYAIQMAAAAJACABAAAbADAXAAAcACADAAAACQAgAQAACgAwAgAAAQAgAQAAAAUAIAEAAAAFACADAAAAAwAgAQAABAAwAgAABQAgAwAAAAMAIAEAAAQAMAIAAAUAIAMAAAADACABAAAEADACAAAFACAIAwAAVgAgLwEAAAABMAEAAAABMQEAAAABMiAAAAABMwEAAAABNEAAAAABNUAAAAABAQsAACQAIAcvAQAAAAEwAQAAAAExAQAAAAEyIAAAAAEzAQAAAAE0QAAAAAE1QAAAAAEBCwAAJgAwAQsAACYAMAgDAABVACAvAQBRACEwAQBRACExAQBSACEyIABTACEzAQBRACE0QABUACE1QABUACECAAAABQAgCwAAKQAgBy8BAFEAITABAFEAITEBAFIAITIgAFMAITMBAFEAITRAAFQAITVAAFQAIQIAAAADACALAAArACACAAAAAwAgCwAAKwAgAwAAAAUAIBIAACQAIBMAACkAIAEAAAAFACABAAAAAwAgBAUAAE4AIBgAAFAAIBkAAE8AIDEAAE0AIAosAAA1ADAtAAAyABAuAAA1ADAvAQA2ACEwAQA2ACExAQA3ACEyIAA4ACEzAQA2ACE0QAA5ACE1QAA5ACEDAAAAAwAgAQAAMQAwFwAAMgAgAwAAAAMAIAEAAAQAMAIAAAUAIAosAAA1ADAtAAAyABAuAAA1ADAvAQA2ACEwAQA2ACExAQA3ACEyIAA4ACEzAQA2ACE0QAA5ACE1QAA5ACEOBQAAOwAgGAAAQwAgGQAAQwAgNgEAAAABNwEAAAAEOAEAAAAEOQEAAAABOgEAAAABOwEAAAABPAEAAAABPQEAQgAhPgEAAAABPwEAAAABQAEAAAABDgUAAEAAIBgAAEEAIBkAAEEAIDYBAAAAATcBAAAABTgBAAAABTkBAAAAAToBAAAAATsBAAAAATwBAAAAAT0BAD8AIT4BAAAAAT8BAAAAAUABAAAAAQUFAAA7ACAYAAA-ACAZAAA-ACA2IAAAAAE9IAA9ACELBQAAOwAgGAAAPAAgGQAAPAAgNkAAAAABN0AAAAAEOEAAAAAEOUAAAAABOkAAAAABO0AAAAABPEAAAAABPUAAOgAhCwUAADsAIBgAADwAIBkAADwAIDZAAAAAATdAAAAABDhAAAAABDlAAAAAATpAAAAAATtAAAAAATxAAAAAAT1AADoAIQg2AgAAAAE3AgAAAAQ4AgAAAAQ5AgAAAAE6AgAAAAE7AgAAAAE8AgAAAAE9AgA7ACEINkAAAAABN0AAAAAEOEAAAAAEOUAAAAABOkAAAAABO0AAAAABPEAAAAABPUAAPAAhBQUAADsAIBgAAD4AIBkAAD4AIDYgAAAAAT0gAD0AIQI2IAAAAAE9IAA-ACEOBQAAQAAgGAAAQQAgGQAAQQAgNgEAAAABNwEAAAAFOAEAAAAFOQEAAAABOgEAAAABOwEAAAABPAEAAAABPQEAPwAhPgEAAAABPwEAAAABQAEAAAABCDYCAAAAATcCAAAABTgCAAAABTkCAAAAAToCAAAAATsCAAAAATwCAAAAAT0CAEAAIQs2AQAAAAE3AQAAAAU4AQAAAAU5AQAAAAE6AQAAAAE7AQAAAAE8AQAAAAE9AQBBACE-AQAAAAE_AQAAAAFAAQAAAAEOBQAAOwAgGAAAQwAgGQAAQwAgNgEAAAABNwEAAAAEOAEAAAAEOQEAAAABOgEAAAABOwEAAAABPAEAAAABPQEAQgAhPgEAAAABPwEAAAABQAEAAAABCzYBAAAAATcBAAAABDgBAAAABDkBAAAAAToBAAAAATsBAAAAATwBAAAAAT0BAEMAIT4BAAAAAT8BAAAAAUABAAAAAQksAABEADAtAAAcABAuAABEADAvAQA2ACE0QAA5ACE1QAA5ACFBAQA2ACFCAQA2ACFDAQA2ACEKBAAASAAgLAAARQAwLQAACQAQLgAARQAwLwEARgAhNEAARwAhNUAARwAhQQEARgAhQgEARgAhQwEARgAhCzYBAAAAATcBAAAABDgBAAAABDkBAAAAAToBAAAAATsBAAAAATwBAAAAAT0BAEMAIT4BAAAAAT8BAAAAAUABAAAAAQg2QAAAAAE3QAAAAAQ4QAAAAAQ5QAAAAAE6QAAAAAE7QAAAAAE8QAAAAAE9QAA8ACEDRAAAAwAgRQAAAwAgRgAAAwAgCwMAAEwAICwAAEkAMC0AAAMAEC4AAEkAMC8BAEYAITABAEYAITEBAEoAITIgAEsAITMBAEYAITRAAEcAITVAAEcAIQs2AQAAAAE3AQAAAAU4AQAAAAU5AQAAAAE6AQAAAAE7AQAAAAE8AQAAAAE9AQBBACE-AQAAAAE_AQAAAAFAAQAAAAECNiAAAAABPSAAPgAhDAQAAEgAICwAAEUAMC0AAAkAEC4AAEUAMC8BAEYAITRAAEcAITVAAEcAIUEBAEYAIUIBAEYAIUMBAEYAIUcAAAkAIEgAAAkAIAAAAAABTAEAAAABAUwBAAAAAQFMIAAAAAEBTEAAAAABBRIAAGsAIBMAAG4AIEkAAGwAIEoAAG0AIE8AAAEAIAMSAABrACBJAABsACBPAAABACAAAAALEgAAWwAwEwAAYAAwSQAAXAAwSgAAXQAwSwAAXgAgTAAAXwAwTQAAXwAwTgAAXwAwTwAAXwAwUAAAYQAwUQAAYgAwBi8BAAAAATABAAAAATEBAAAAATIgAAAAATRAAAAAATVAAAAAAQIAAAAFACASAABmACADAAAABQAgEgAAZgAgEwAAZQAgAQsAAGoAMAsDAABMACAsAABJADAtAAADABAuAABJADAvAQAAAAEwAQBGACExAQBKACEyIABLACEzAQBGACE0QABHACE1QABHACECAAAABQAgCwAAZQAgAgAAAGMAIAsAAGQAIAosAABiADAtAABjABAuAABiADAvAQBGACEwAQBGACExAQBKACEyIABLACEzAQBGACE0QABHACE1QABHACEKLAAAYgAwLQAAYwAQLgAAYgAwLwEARgAhMAEARgAhMQEASgAhMiAASwAhMwEARgAhNEAARwAhNUAARwAhBi8BAFEAITABAFEAITEBAFIAITIgAFMAITRAAFQAITVAAFQAIQYvAQBRACEwAQBRACExAQBSACEyIABTACE0QABUACE1QABUACEGLwEAAAABMAEAAAABMQEAAAABMiAAAAABNEAAAAABNUAAAAABBBIAAFsAMEkAAFwAMEsAAF4AIE8AAF8AMAABBAAAaAAgBi8BAAAAATABAAAAATEBAAAAATIgAAAAATRAAAAAATVAAAAAAQYvAQAAAAE0QAAAAAE1QAAAAAFBAQAAAAFCAQAAAAFDAQAAAAECAAAAAQAgEgAAawAgAwAAAAkAIBIAAGsAIBMAAG8AIAgAAAAJACALAABvACAvAQBRACE0QABUACE1QABUACFBAQBRACFCAQBRACFDAQBRACEGLwEAUQAhNEAAVAAhNUAAVAAhQQEAUQAhQgEAUQAhQwEAUQAhAgQGAgUAAwEDAAEBBAcAAAAAAwUACBgACRkACgAAAAMFAAgYAAkZAAoBAwABAQMAAQMFAA8YABAZABEAAAADBQAPGAAQGQARBgIBBwgBCAsBCQwBCg0BDA8BDREEDhIFDxQBEBYEERcGFBgBFRkBFhoEGh0HGx4LHB8CHSACHiECHyICICMCISUCIicEIygMJCoCJSwEJi0NJy4CKC8CKTAEKjMOKzQS"
 }
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -188,7 +188,25 @@ export interface PrismaClient<
     extArgs: ExtArgs
   }>>
 
-    
+      /**
+   * `prisma.user`: Exposes CRUD operations for the **User** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Users
+    * const users = await prisma.user.findMany()
+    * ```
+    */
+  get user(): Prisma.UserDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.task`: Exposes CRUD operations for the **Task** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Tasks
+    * const tasks = await prisma.task.findMany()
+    * ```
+    */
+  get task(): Prisma.TaskDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {
