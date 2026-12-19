@@ -8,6 +8,8 @@ import asyncPracticeRouter from "./routes/async-practice.routes.js";
 import { notFoundHandler } from "./middleware/notFound.middleware.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 
+import validationPracticeRouter from "./routes/validation-practice.routes.js";
+
 const app = express();
 
 // 1. Global middleware
@@ -25,6 +27,8 @@ app.get("/", (req, res) => {
 // 3. API routes
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/practice/tasks", asyncPracticeRouter);
+
+app.use("/api/v1/practice/validated-tasks", validationPracticeRouter);
 
 // 4. Temporary REST API practice routes
 app.get("/api/v1/practice", (req, res) => {
