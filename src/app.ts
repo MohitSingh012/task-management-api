@@ -9,6 +9,7 @@ import { notFoundHandler } from "./middleware/notFound.middleware.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 
 import validationPracticeRouter from "./routes/validation-practice.routes.js";
+import databaseRoutes from "./routes/database.routes.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/practice/tasks", asyncPracticeRouter);
 
 app.use("/api/v1/practice/validated-tasks", validationPracticeRouter);
+app.use("/api/v1", databaseRoutes);
 
 // 4. Temporary REST API practice routes
 app.get("/api/v1/practice", (req, res) => {
