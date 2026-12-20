@@ -7,14 +7,19 @@ export const errorHandler: ErrorRequestHandler = (
   res,
   next
 ) => {
-  const statusCode =
-    err instanceof ApiError ? err.statusCode : 500;
+  console.error("Error:", err);
 
-  const message =
-    err instanceof Error ? err.message : "Internal Server Error";
+  if (err instanceof ApiError) {
+    res.status(err.statusCode).json({
+      success: false,
+      message: err.message
+    });
 
-  res.status(statusCode).json({
+    return;
+  }
+
+  res.status(500).json({
     success: false,
-    message
+    message: "Internal Server Error"
   });
 };
