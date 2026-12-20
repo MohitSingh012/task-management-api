@@ -16,3 +16,17 @@ export const createTaskSchema = z.object({
 });
 
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
+
+export const updateTaskSchema = createTaskSchema
+  .partial()
+  .extend({
+    description: z.string().max(500).nullable().optional()
+  })
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    {
+      message: "At least one field is required to update a task"
+    }
+  );
+
+export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;

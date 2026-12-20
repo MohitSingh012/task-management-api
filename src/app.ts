@@ -11,6 +11,8 @@ import { errorHandler } from "./middleware/error.middleware.js";
 import validationPracticeRouter from "./routes/validation-practice.routes.js";
 import databaseRoutes from "./routes/database.routes.js";
 
+import taskRoutes from "./routes/task.routes.js";
+
 const app = express();
 
 // 1. Global middleware
@@ -31,6 +33,8 @@ app.use("/api/v1/practice/tasks", asyncPracticeRouter);
 
 app.use("/api/v1/practice/validated-tasks", validationPracticeRouter);
 app.use("/api/v1", databaseRoutes);
+
+app.use("/api/v1/tasks", taskRoutes);
 
 // 4. Temporary REST API practice routes
 app.get("/api/v1/practice", (req, res) => {
