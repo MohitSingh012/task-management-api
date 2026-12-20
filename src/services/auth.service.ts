@@ -98,17 +98,17 @@ return {
 };
 };
 
+
 export const refreshUserToken = async (refreshToken: string) => {
   const tokenHash = hashRefreshToken(refreshToken);
 
   const session = await prisma.session.findUnique({
-    where: { tokenHash },
-    include: { user: true }
+    where: { tokenHash }
   });
 
   if (!session || session.expiresAt <= new Date()) {
     if (session) {
-      await prisma.session.delete({
+      await prisma.session.deleteMany({
         where: { id: session.id }
       });
     }
@@ -120,9 +120,13 @@ export const refreshUserToken = async (refreshToken: string) => {
   const newTokenHash = hashRefreshToken(newRefreshToken);
 
   await prisma.$transaction(async (tx) => {
-    await tx.session.delete({
+    const deleted = await tx.session.deleteMany({
       where: { id: session.id }
     });
+
+    if (deleted.count !== 1) {
+      throw new ApiError(401, "Invalid or expired refresh token");
+    }
 
     await tx.session.create({
       data: {
@@ -138,6 +142,7 @@ export const refreshUserToken = async (refreshToken: string) => {
     refreshToken: newRefreshToken
   };
 };
+
 
 export const logoutUser = async (refreshToken: string) => {
   const tokenHash = hashRefreshToken(refreshToken);
