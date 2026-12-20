@@ -1,16 +1,19 @@
 import { Router } from "express";
-import { validate } from "../middleware/validate.middleware.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
 
 import {
   registerController,
-  loginController
+  loginController,
+  refreshController,
+  logoutController
 } from "../controllers/auth.controller.js";
 
 import {
   registerSchema,
   loginSchema
 } from "../types/auth.schema.js";
+
+import { validate } from "../middleware/validate.middleware.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
 
@@ -19,10 +22,21 @@ router.post(
   validate(registerSchema),
   asyncHandler(registerController)
 );
+
 router.post(
   "/login",
   validate(loginSchema),
   asyncHandler(loginController)
+);
+
+router.post(
+  "/refresh",
+  asyncHandler(refreshController)
+);
+
+router.post(
+  "/logout",
+  asyncHandler(logoutController)
 );
 
 export default router;
