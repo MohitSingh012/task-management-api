@@ -3,6 +3,9 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swagger.js";
+
 import healthRouter from "./routes/health.routes.js";
 import asyncPracticeRouter from "./routes/async-practice.routes.js";
 
@@ -33,6 +36,7 @@ app.get("/", (req, res) => {
   });
 });
 
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // 3. API routes
 app.use("/api/v1/health", healthRouter);
