@@ -30,3 +30,22 @@ export const updateTaskSchema = createTaskSchema
   );
 
 export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
+
+export const getTasksQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+
+  limit: z.coerce.number().int().min(1).max(100).default(10),
+
+  search: z.string().trim().optional(),
+
+  completed: z
+    .enum(["true", "false"])
+    .transform((value) => value === "true")
+    .optional(),
+
+  sortBy: z.enum(["createdAt", "title"]).default("createdAt"),
+
+  order: z.enum(["asc", "desc"]).default("desc")
+});
+
+export type GetTasksQuery = z.infer<typeof getTasksQuerySchema>;

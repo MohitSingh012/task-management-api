@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import * as taskService from "../services/task.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
-
+import { getTasksQuerySchema } from "../types/task.schema.js";
 // Temporary user ID until authentication is implemented
 const TEMP_USER_ID = "0be5eeb4-7f5d-48fc-9cc7-d528719d3adf";
 
@@ -24,7 +24,21 @@ export const getAllTasksController = async (
   req: Request,
   res: Response
 ) => {
-  const tasks = await taskService.getAllTasks(TEMP_USER_ID);
+  const result = getTasksQuerySchema.safeParse(req.query);
+
+  if (!result.success) {
+    throw new ApiError(
+      400,
+      result.error.issues
+        .map((issue) => issue.message)
+        .join(", ")
+    );
+  }
+
+  const tasks = await taskService.getAllTasks(
+    TEMP_USER_ID,
+    result.data
+  );
 
   res.status(200).json(
     new ApiResponse(200, tasks, "Tasks fetched successfully")
