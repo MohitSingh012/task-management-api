@@ -1,4 +1,4 @@
-
+import authRoutes from "./routes/auth.routes.js";
 import express from "express";
 import cors from "cors";
 
@@ -30,6 +30,8 @@ app.get("/", (req, res) => {
 // 3. API routes
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/practice/tasks", asyncPracticeRouter);
+
+app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/practice/validated-tasks", validationPracticeRouter);
 app.use("/api/v1", databaseRoutes);

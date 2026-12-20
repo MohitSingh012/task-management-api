@@ -3,6 +3,16 @@ import * as taskService from "../services/task.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { getTasksQuerySchema } from "../types/task.schema.js";
+
+
+const getAuthenticatedUserId = (req: Request): string => {
+  if (!req.user) {
+    throw new ApiError(401, "Authentication required");
+  }
+
+  return req.user.userId;
+};
+
 // Temporary user ID until authentication is implemented
 const TEMP_USER_ID = "0be5eeb4-7f5d-48fc-9cc7-d528719d3adf";
 
@@ -12,7 +22,7 @@ export const createTaskController = async (
 ) => {
   const task = await taskService.createTask(
     req.body,
-    TEMP_USER_ID
+    getAuthenticatedUserId(req)
   );
 
   res.status(201).json(
@@ -36,7 +46,7 @@ export const getAllTasksController = async (
   }
 
   const tasks = await taskService.getAllTasks(
-    TEMP_USER_ID,
+    getAuthenticatedUserId(req),
     result.data
   );
 
@@ -50,7 +60,7 @@ export const getTaskByIdController = async (
 ) => {
   const task = await taskService.getTaskById(
     req.params.id,
-    TEMP_USER_ID
+    getAuthenticatedUserId(req)
   );
 
   if (!task) {
@@ -67,7 +77,7 @@ export const updateTaskController = async (
 ) => {
   const task = await taskService.updateTask(
     req.params.id,
-    TEMP_USER_ID,
+    getAuthenticatedUserId(req),
     req.body
   );
 
@@ -85,7 +95,7 @@ export const deleteTaskController = async (
 ) => {
   const deleted = await taskService.deleteTask(
     req.params.id,
-    TEMP_USER_ID
+    getAuthenticatedUserId(req)
   );
 
   if (!deleted) {
