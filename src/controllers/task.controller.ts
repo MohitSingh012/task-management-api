@@ -13,8 +13,6 @@ const getAuthenticatedUserId = (req: Request): string => {
   return req.user.userId;
 };
 
-// Temporary user ID until authentication is implemented
-const TEMP_USER_ID = "0be5eeb4-7f5d-48fc-9cc7-d528719d3adf";
 
 export const createTaskController = async (
   req: Request,
