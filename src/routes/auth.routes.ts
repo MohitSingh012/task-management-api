@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { authLimiter } from "../middleware/rateLimit.middleware.js";
 
 import {
   registerController,
@@ -19,12 +20,14 @@ const router = Router();
 
 router.post(
   "/register",
+  authLimiter,
   validate(registerSchema),
   asyncHandler(registerController)
 );
 
 router.post(
   "/login",
+  authLimiter,
   validate(loginSchema),
   asyncHandler(loginController)
 );
