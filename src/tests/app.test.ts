@@ -30,3 +30,29 @@ describe("404 Handler", () => {
     expect(response.status).toBe(404);
   });
 });
+
+
+describe("Authentication Validation", () => {
+  it("should reject registration with missing fields", async () => {
+    const response = await request(app)
+      .post("/api/v1/auth/register")
+      .send({});
+
+    expect(response.status).toBe(400);
+  });
+
+  it("should reject login with missing fields", async () => {
+    const response = await request(app)
+      .post("/api/v1/auth/login")
+      .send({});
+
+    expect(response.status).toBe(400);
+  });
+
+  it("should reject refresh without a refresh token", async () => {
+    const response = await request(app)
+      .post("/api/v1/auth/refresh");
+
+    expect(response.status).toBe(401);
+  });
+});
